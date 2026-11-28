@@ -48,6 +48,8 @@ class Solution {
 Use a fixed-size array of 26, where character - 'a' gives the index. 
 Increment for s and decrement for t in separate loops, then check if all 26 values are 0.
 
+Stores frequencies at character-based indexes (0–25). Uses two separate loops to increment and decrement counts.
+
 //TC = O(n)
 //SC = O(26) ~ O(1)
 class Solution {
@@ -85,6 +87,8 @@ Use a HashMap<Character, Integer> instead of arrays if inputs can include non-lo
 
 Use a single map to store character frequencies (key = character). 
 Increment for s and decrement for t in the same loop. Check if all map values are 0.
+
+Stores characters as keys. Both strings are processed together in one loop using a single map.
 
 //TC = O(n)
 //SC = O(n)
