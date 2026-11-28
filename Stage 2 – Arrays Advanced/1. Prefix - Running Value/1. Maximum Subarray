@@ -53,6 +53,11 @@ class Solution {
 
 //Optimal - Kadane's - Finds the largest sum of any continuous part of an array by adding numbers one by one and 
                       resets the sum to 0 when it becomes negative.
+At every index:
+          1. Add the current element to currentSum.
+          2. Update maxSum if currentSum is greater.
+          3. If currentSum becomes negative, reset it to 0.
+
 //TC = O(n)
 //SC = O(1)
 class Solution {
