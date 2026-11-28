@@ -45,6 +45,9 @@ class Solution {
 
 //Optimal - Increase counts for characters in s, decrease for t, and check if all counts return to zero to confirm an anagram.
 
+Use a fixed-size array of 26, where character - 'a' gives the index. 
+Increment for s and decrement for t in separate loops, then check if all 26 values are 0.
+
 //TC = O(n)
 //SC = O(26) ~ O(1)
 class Solution {
@@ -79,6 +82,9 @@ NOTE :
 Follow up: What if the inputs contain Unicode characters? How would you adapt your solution to such a case?
 
 Use a HashMap<Character, Integer> instead of arrays if inputs can include non-lowercase or non-English letters.
+
+Use a single map to store character frequencies (key = character). 
+Increment for s and decrement for t in the same loop. Check if all map values are 0.
 
 //TC = O(n)
 //SC = O(n)
