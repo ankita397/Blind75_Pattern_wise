@@ -29,6 +29,12 @@ class Solution {
 }
 
 //Optimal - Use prefix/suffix products to calculate the final answer
+
+LeftProduct: Traverse left to right. Store the product of all elements on the left of i.
+RightProduct: Traverse right to left. Store the product of all elements on the right of i.
+Boundary values: leftProduct[0] = 1 and rightProduct[n-1] = 1 because there are no elements on the respective sides.
+Answer: Multiply leftProduct[i] * rightProduct[i].
+
 //TC = O(n)
 //SC = O(n)
 class Solution {
