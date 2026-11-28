@@ -30,7 +30,9 @@ class Solution {
     }
 }
 
-//Better - just add the next element as it comes to extent the subarray instead of adding overlapping subarrays repeatedly
+//Better - just add the next element as it comes to extend the subarray instead of adding overlapping subarrays repeatedly.
+Instead of recalculating the sum of a subarray from scratch, simply add the next element to the existing sum
+
 //TC = O(n^2)
 //SC = O(1)
 class Solution {
@@ -57,13 +59,13 @@ class Solution {
     public int maxSubArray(int[] nums) {
         int n = nums.length;
         int maxSum = Integer.MIN_VALUE;
-        int sum = 0;
+        int currentSum = 0;
 
         for(int i = 0; i < n; i++){
-            sum = sum + nums[i];
-            maxSum = Math.max(maxSum, sum); // if(sum > maxSum){ maxSum = Math.max(maxSum, sum); }
-            if(sum < 0){              
-                sum = 0;
+            currentSum = currentSum + nums[i];
+            maxSum = Math.max(maxSum, currentSum); // if(currentSum > maxSum){ maxSum = Math.max(maxSum, currentSum); }
+            if(currentSum < 0){              
+                currentSum = 0;
             }         
         }
         return maxSum;
