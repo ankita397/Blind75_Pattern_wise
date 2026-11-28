@@ -30,8 +30,8 @@ class Solution {
     }
 }
 
-//Better - just add the next element as it comes to extend the subarray instead of adding overlapping subarrays repeatedly.
-Instead of recalculating the sum of a subarray from scratch, simply add the next element to the existing sum
+//Better - This also finds the maximum sum among all possible contiguous subarrays,
+          but instead of recalculating the sum of a subarray from scratch, simply add the next element to the existing sum
 
 //TC = O(n^2)
 //SC = O(1)
