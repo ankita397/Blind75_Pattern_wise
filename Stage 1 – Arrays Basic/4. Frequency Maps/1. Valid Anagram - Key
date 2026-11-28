@@ -116,3 +116,4 @@ class Solution {
     }
 }
 
+###### Easy to remember: HashMap = Character as Key; Array = Character as Index.
