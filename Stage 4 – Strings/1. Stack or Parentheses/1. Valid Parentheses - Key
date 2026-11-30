@@ -37,28 +37,32 @@ class Solution {
 //SC = O(n)
 class Solution {
     public boolean isValid(String s) {
-        if(s.length() % 2 != 0){
+        if(s.length() % 2 != 0){ // If the length is odd, brackets cannot be properly balanced
             return false;
         }
         Stack<Character> stack = new Stack<>();
         for(char currCharInString : s.toCharArray()){
             if(currCharInString == '(' || currCharInString == '{' || currCharInString == '['){
-                stack.push(currCharInString);
+                stack.push(currCharInString); // push opening brackets onto the stack
             }else{
-                if(stack.isEmpty()){
+                if(stack.isEmpty()){ // This means there is No opening bracket to match the closing bracket
                     return false;
                 }else{
                     char topCharacter = stack.peek();
+
+                     // Check whether the opening bracket matches the current closing bracket
                     if(topCharacter == '(' && currCharInString == ')' ||
                         topCharacter == '{' && currCharInString == '}' ||
                         topCharacter == '[' && currCharInString == ']'){
-                            stack.pop();
+                            stack.pop(); // remove the opening bracket from stack if they match
                     }else{
-                        return false;
+                        return false; // If the brackets don't match, the string is invalid
                     }
                 }
             }
         }
+        // If the stack is empty, all opening brackets have been matched
+        // Otherwise, some opening brackets are still unmatched
         return stack.isEmpty();
     }
 }
