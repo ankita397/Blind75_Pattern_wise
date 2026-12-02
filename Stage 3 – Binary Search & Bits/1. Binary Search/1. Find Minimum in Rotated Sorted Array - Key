@@ -27,29 +27,45 @@ class Solution {
 //Optimal - Binary search
 //TC = O(logn)
 //SC = O(1)
+
 class Solution {
     public int findMin(int[] nums) {
         int low = 0;
-        int high = nums.length-1;
+        int high = nums.length - 1;
         int min = Integer.MAX_VALUE;
-        while(low <= high){
-            int mid = (low+high)/2;
-            
-            //left half is still sorted after rotation
-            if(nums[low] <= nums[mid]){
-                //We know that nums[low] is the smallest value in the left sorted part, so we compare min with nums[low] and update it if necessary.
+
+        while (low <= high) {
+            int mid = (low + high) / 2;
+
+            // If nums[low] <= nums[mid], the left half is sorted.
+            if (nums[low] <= nums[mid]) {
+
+                // In a sorted half, the first element is the smallest.
+                // Save it because we are about to discard this half.
                 min = Math.min(min, nums[low]);
-                low = mid+1; //As min lies on the other side (right side)
-            //right half is still sorted after rotation
-            }else{                
-                //We know that nums[mid] is the smallest value in the right sorted part, so we compare min with nums[mid] and update it if necessary.
+
+                // We have considered the left half.
+                // Search the right half for a potentially smaller element.
+                low = mid + 1;
+
+            } else {
+
+                // Otherwise, the right half is sorted.
+                // nums[mid] is the smallest element in this sorted half.
+                // Save it before discarding this half.
                 min = Math.min(min, nums[mid]);
-                high = mid-1;//As min lies on the other side (left side)
+
+                // We have considered the right half.
+                // Search the left half for a potentially smaller element.
+                high = mid - 1;
             }
         }
+
+        // Return the smallest candidate found across all iterations.
         return min;
     }
 }
+
 
 //If array has duplicates
 // When nums[low] == nums[mid] == nums[high], we can't determine which side is sorted,
